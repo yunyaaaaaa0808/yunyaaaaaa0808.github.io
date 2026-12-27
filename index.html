@@ -22,7 +22,8 @@ svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 <style>
 header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
 h1{font-size:24px;font-weight:700}nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
-#cover{height:min(72vh,760px);min-height:380px;background:#e8a36c}
+#cover{height:min(72vh,760px);min-height:380px;background:#111}#cover img{object-position:50% 14%}
+@media(max-width:700px){#cover:has(img){height:auto;min-height:0}#cover img{height:auto}}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px;font-size:15px}.cap span{color:var(--sub)}
 </style>
 <header><div class="wrap"><h1>yunya</h1><nav><a href="#photos">写真</a><a href="#about">このサイトについて</a></nav></div></header>
@@ -30,7 +31,7 @@ h1{font-size:24px;font-weight:700}nav{display:flex;gap:20px}nav a{display:flex;a
 <div id="cover" class="pic"></div>
 <div class="wrap cap"><p id="ct"></p><span id="note"></span></div>
 <style>
-#photos{padding-block:72px 88px}#filters{display:flex;flex-wrap:wrap;gap:4px 24px;margin:16px 0 28px}
+#photos{padding-block:72px 88px}#filters[hidden]{display:none}#filters:not([hidden]){display:flex}#filters{flex-wrap:wrap;gap:4px 24px;margin:16px 0 28px}
 #filters button{padding:0;color:var(--sub);border-bottom:2px solid transparent}#filters [aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
 #grid{columns:3;column-gap:20px}#grid button{display:block;width:100%;padding:0;margin:0 0 28px;break-inside:avoid;text-align:left}
 #grid .pic{overflow:hidden}#grid .pic>*{transition:transform .5s}#grid button:hover .pic>*{transform:scale(1.02)}
@@ -80,18 +81,19 @@ const samples=[
 {art:'bridge',title:'オーバーバウム橋',place:'ベルリン',series:'Days of Berlin'},
 {art:'castle',title:'エルツ城',place:'ドイツ',series:'Burg Eltz'}];
 // photos/シリーズ名/写真名.jpg を GitHub が自動で一覧にする。cover.jpg は表紙専用
-const files=[{% for f in site.static_files %}{% if f.path contains '/photos/' %}{{ f.path | jsonify }},{% endif %}{% endfor %}].filter(f=>/\.(jpe?g|png|webp)$/i.test(f)).sort((a,b)=>a.localeCompare(b,'ja',{numeric:true}));
+const files=[{% for f in site.static_files %}{% if f.path contains '/photos/' or f.path contains '/cover.' %}{{ f.path | jsonify }},{% endif %}{% endfor %}].filter(f=>/\.(jpe?g|png|webp)$/i.test(f)).sort((a,b)=>a.localeCompare(b,'ja',{numeric:true}));
+const coverTitle='聖イシュトヴァーン大聖堂、ブダペスト'; // 表紙の下に出る文字
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const all=files.map(f=>{const a=f.split('/').slice(2),n=a.pop().replace(/\.[^.]+$/,'').normalize('NFC');return {src:f.slice(1).split('/').map(encodeURIComponent).join('/'),title:esc(n.replace(/^\d{1,3}[ _.-]+/,'')),series:esc((a[0]||'その他').normalize('NFC')),cover:/^cover$/i.test(n)}});
+const all=files.map(f=>{const a=f.replace(/^\/(photos\/)?/,'').split('/'),n=a.pop().replace(/\.[^.]+$/,'').normalize('NFC');return {src:f.slice(1).split('/').map(encodeURIComponent).join('/'),title:esc(n.replace(/^\d{1,3}[ _.-]+/,'')),series:esc((a[0]||'その他').normalize('NFC')),cover:/^cover$/i.test(n)}});
 const real=all.filter(p=>!p.cover),photos=all.length?real:samples,cover=all.find(p=>p.cover)||photos[all.length?0:4];
-const cap=p=>p.cover?'':p.title+(p.place?'、'+p.place:'');
+const cap=p=>p.cover?coverTitle:p.title+(p.place?'、'+p.place:'');
 const $=i=>document.getElementById(i);
 const pic=(p,fill)=>{if(p.src)return `<img src="${p.src}" alt="${cap(p)}"${fill?'':' loading="lazy"'}>`;const [w,h,b,f]=art[p.art];return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid ${fill?'slice':'meet'}" role="img" aria-label="${p.title}（仮の絵）" style="background:${b}">${f()}</svg>`};
 $('cover').innerHTML=pic(cover,true);$('ct').innerHTML=cap(cover);$('note').textContent=all.length?'':'準備中：絵は仮のものです';
 const names=['すべて',...new Set(photos.map(p=>p.series.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))))];let shown=photos;
 const draw=s=>{shown=photos.filter(p=>s==='すべて'||p.series===esc(s));
 $('filters').innerHTML=names.map(n=>`<button aria-pressed="${n===s}">${esc(n)}</button>`).join('');
-$('grid').innerHTML=shown.map((p,i)=>`<button data-i="${i}"><div class="pic">${pic(p)}</div><small>${cap(p)}</small></button>`).join('')};
+$('grid').innerHTML=shown.map((p,i)=>`<button data-i="${i}"><div class="pic">${pic(p)}</div><small>${cap(p)}</small></button>`).join('')||'<p>写真は順次追加していきます。</p>';$('filters').hidden=!shown.length};
 draw('すべて');
 $('filters').onclick=e=>{const b=e.target.closest('button');if(b){const n=b.textContent;draw(n);$('filters').children[names.indexOf(n)].focus()}};
 const strip=$('strip'),view=$('view');
