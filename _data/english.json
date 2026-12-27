@@ -5,7 +5,6 @@
  "ウィーン": "Vienna",
  "聖イシュトヴァーン大聖堂、ブダペスト": "St. Stephen's Basilica, Budapest",
  "プラハ城とマラー・ストラナ": "Prague Castle and Malá Strana",
- "聖ミクラーシュ教会": "St. Nicholas Church",
  "旧市街広場とティーン教会": "Old Town Square and Týn Church",
  "マーネス橋とプラハ城": "Mánes Bridge and Prague Castle",
  "ミハエル門": "Michael's Gate",
@@ -43,5 +42,7 @@
  "紅葉、ムーミンバレーパーク": "Autumn maples, Moominvalley Park",
  "ルドルフィヌムとドヴォルザーク像": "Rudolfinum and Dvořák statue",
  "エルツ城": "Burg Eltz",
- "橋から見たエルツ城": "Burg Eltz from the bridge"
+ "橋から見たエルツ城": "Burg Eltz from the bridge",
+ "マラー・ストラナの聖ミクラーシュ教会": "St. Nicholas Church, Malá Strana",
+ "旧市街の聖ミクラーシュ教会": "St. Nicholas Church, Old Town"
 }
