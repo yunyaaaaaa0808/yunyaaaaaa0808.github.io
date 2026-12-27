@@ -22,8 +22,7 @@ svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 <style>
 header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
 h1{font-size:24px;font-weight:700}nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
-#cover{height:min(72vh,760px);min-height:380px;background:#111}#cover img{object-position:50% 14%}
-@media(max-width:700px){#cover:has(img){height:auto;min-height:0}#cover img{height:auto}}
+#cover{height:min(72vh,760px);min-height:380px;background:#111}#cover:has(img){height:auto;min-height:0}#cover img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100svh - 130px);margin:auto}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px;font-size:15px}.cap span{color:var(--sub)}
 </style>
 <header><div class="wrap"><h1>yunya</h1><nav><a href="#photos">写真</a><a href="#about">このサイトについて</a></nav></div></header>
