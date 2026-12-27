@@ -32,7 +32,7 @@ h1{font-size:24px;font-weight:700}nav{display:flex;gap:20px}nav a{display:flex;a
 <style>
 #photos{padding-block:72px 88px}#filters[hidden]{display:none}#filters:not([hidden]){display:flex}#filters{flex-wrap:wrap;gap:4px 24px;margin:16px 0 28px}
 #filters button{padding:0;color:var(--sub);border-bottom:2px solid transparent}#filters [aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
-#grid{display:grid;gap:36px}.row{display:flex;gap:20px;align-items:flex-start}
+#grid{display:grid;gap:36px}h3{font-size:24px;line-height:1.3;margin:32px 0 -16px}h3:first-child{margin-top:0}.row{display:flex;gap:20px;align-items:flex-start}
 .row button{display:block;padding:0;text-align:left}.row .pic{overflow:hidden;background:var(--line)}
 .row small{display:block;font-size:15px;padding-top:10px}.row button:hover small{text-decoration:underline;text-underline-offset:4px}
 #photos h2{margin-bottom:24px}#filters:not([hidden]){margin-top:-8px}
@@ -85,7 +85,7 @@ const samples=[
 const files=[{% for f in site.static_files %}{% if f.path contains '/photos/' or f.path contains '/cover.' %}{{ f.path | jsonify }},{% endif %}{% endfor %}].filter(f=>/\.(jpe?g|png|webp)$/i.test(f)).sort((a,b)=>a.localeCompare(b,'ja',{numeric:true}));
 const coverTitle='聖イシュトヴァーン大聖堂、ブダペスト'; // 表紙の下に出る文字
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const all=files.map(f=>{const a=f.replace(/^\/(photos\/)?/,'').split('/'),n=a.pop().replace(/\.[^.]+$/,'').normalize('NFC');return {src:f.slice(1).split('/').map(encodeURIComponent).join('/'),title:esc(n.replace(/^\d{1,3}[ _.-]+/,'')),series:esc((a[0]||'その他').normalize('NFC')),cover:/^cover$/i.test(n)}});
+const all=files.map(f=>{const a=f.replace(/^\/(photos\/)?/,'').split('/'),n=a.pop().replace(/\.[^.]+$/,'').normalize('NFC');return {src:f.slice(1).split('/').map(encodeURIComponent).join('/'),title:esc(n.replace(/^\d{1,3}[ _.-]+/,'')),series:esc((a[0]||'その他').normalize('NFC').replace(/^\d{1,3}[ _.-]+/,'')),cover:/^cover$/i.test(n)}});
 const ratio={{ site.data.ratios | jsonify }}||{};
 all.forEach((p,i)=>p.r=ratio[files[i]]||0);samples.forEach(p=>p.r=art[p.art][0]/art[p.art][1]);
 const real=all.filter(p=>!p.cover),photos=all.length?real:samples,cover=all.find(p=>p.cover)||photos[all.length?0:4];
@@ -97,8 +97,9 @@ const names=['すべて',...new Set(photos.map(p=>p.series.replace(/&#(\d+);/g,(
 // 写真を切らずに、縦横比に合わせて1〜3枚ずつ行に詰める（スマホは1枚ずつ）
 const phone=matchMedia('(max-width:700px)');
 const lay=()=>{const rows=[];let row=[],sum=0;const max=phone.matches?0:1.75;
-shown.forEach((p,i)=>{row.push(i);sum+=p.r||1.5;if(sum>=max){rows.push([row,sum]);row=[];sum=0}});if(row.length)rows.push([row,max]);
-$('grid').innerHTML=rows.map(([a,t])=>`<div class="row">${a.map(i=>{const p=shown[i],q=p.r||1.5;return `<button data-i="${i}" style="flex:${a.length>1||t===max?q/t:1} 1 0"><div class="pic" style="aspect-ratio:${q}">${pic(p)}</div><small>${cap(p)}</small></button>`}).join('')}</div>`).join('')||'<p>写真は順次追加していきます。</p>';
+const end=()=>{if(row.length)rows.push([row,Math.max(sum,max)]);row=[];sum=0};
+shown.forEach((p,i)=>{if(i&&p.series!==shown[i-1].series)end();row.push(i);sum+=p.r||1.5;if(sum>=max){rows.push([row,sum]);row=[];sum=0}});end();const many=new Set(shown.map(p=>p.series)).size>1;
+$('grid').innerHTML=rows.map(([a,t],n)=>(many&&(!n||shown[a[0]].series!==shown[a[0]-1].series)?`<h3>${shown[a[0]].series}</h3>`:'')+`<div class="row">${a.map(i=>{const p=shown[i],q=p.r||1.5;return `<button data-i="${i}" style="flex:${a.length>1||t===max?q/t:1} 1 0"><div class="pic" style="aspect-ratio:${q}">${pic(p)}</div><small>${cap(p)}</small></button>`}).join('')}</div>`).join('')||'<p>写真は順次追加していきます。</p>';
 $('grid').querySelectorAll('img').forEach(m=>{const p=shown[m.closest('button').dataset.i];if(!p.r)m.onload=()=>{p.r=m.naturalWidth/m.naturalHeight;lay()}})};
 phone.onchange=()=>lay();
 const draw=s=>{shown=photos.filter(p=>s==='すべて'||p.series===esc(s));
