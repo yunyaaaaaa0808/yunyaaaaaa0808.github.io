@@ -20,18 +20,22 @@ svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
-h1{font-size:24px;font-weight:700}nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
-#cover{height:min(72vh,760px);min-height:380px;background:#111}#cover:has(img){height:auto;min-height:0}#cover img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100svh - 130px);margin:auto}
+header{position:relative;background:#222;color:#fff;overflow:hidden}header>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}header::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.52)}
+header .wrap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;height:clamp(132px,15vw,230px);padding-block:18px;gap:16px}
+h1{font-size:clamp(32px,3.6vw,48px);line-height:1;font-weight:700;padding-bottom:6px}nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+#cover{margin-top:clamp(12px,1.4vw,24px);height:min(72vh,760px);min-height:380px;background:#111}#cover:has(img){height:auto;min-height:0}#cover img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100svh - 110px);margin:auto}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px;font-size:15px}.cap span{color:var(--sub)}
 </style>
-<header><div class="wrap"><h1>yunya</h1><nav><a href="#photos">Photos</a><a href="#about">About</a></nav></div></header>
+<header><img src="photos/5%20%E3%83%89%E3%82%A4%E3%83%84/4%20%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87%E3%83%B3%E3%83%99%E3%83%AB%E3%82%AF/01%20%E6%9C%A8%E7%B5%84%E3%81%BF%E3%81%AE%E5%AE%B6%E4%B8%A6%E3%81%BF.jpg" alt=""><div class="wrap"><h1>yunya</h1><nav><a href="#photos">Photos</a><a href="#about">About</a></nav></div></header>
 <main>
 <div id="cover" class="pic"></div>
 <div class="wrap cap"><p id="ct"></p><span id="note"></span></div>
 <style>
 #photos{padding-block:72px 88px}#filters[hidden]{display:none}#filters:not([hidden]){display:flex}#filters{flex-wrap:wrap;gap:4px 24px;margin:16px 0 28px}
-#filters button{padding:0;color:var(--sub);border-bottom:2px solid transparent}#filters [aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
+#filters a{display:flex;align-items:center;min-height:44px;color:var(--sub);text-decoration:none;border-bottom:2px solid transparent}#filters a:hover{color:var(--ink)}#filters .en{margin-left:.35em}#filters [aria-current]{color:var(--ink);border-color:var(--ink);font-weight:700}
+#grid.doors{gap:32px}.doors a{display:block;text-decoration:none}.doors .pic{overflow:hidden;background:var(--line)}.doors .pic>*{transition:transform .5s}.doors a:hover .pic>*{transform:scale(1.02)}.doors b{display:block;font-size:22px;line-height:1.35;padding-top:12px}.doors b .en{margin-left:.3em}.doors small{display:block;font-size:15px;color:var(--sub)}.doors a:hover b{text-decoration:underline;text-underline-offset:4px}
+#more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:48px;padding-top:12px;border-top:1px solid var(--line)}#more a{display:flex;align-items:center;min-height:48px;font-size:18px}#more .en{margin-left:.35em}
+@media(max-width:700px){#grid.doors{gap:24px}.doors .row{gap:12px}.doors b{font-size:17px}.doors b .en{display:block;margin:0;font-size:14px}}
 #grid{display:grid;gap:36px}.en,.cap .en{display:inline-block;font-weight:400;color:var(--sub);margin-right:.3em}figcaption .en{color:#bdbdbd}h3{font-size:24px;line-height:1.3;margin:32px 0 -16px}h3:first-child{margin-top:0}.row{display:flex;justify-content:center;gap:20px;align-items:flex-start}
 .row button{display:block;padding:0;text-align:left}.row .pic{overflow:hidden;background:var(--line)}
 .row small{display:block;font-size:15px;padding-top:10px}.row button:hover small{text-decoration:underline;text-underline-offset:4px}
@@ -39,11 +43,7 @@ h1{font-size:24px;font-weight:700}nav{display:flex;gap:20px}nav a{display:flex;a
 @media(min-width:701px){.wrap{max-width:max(700px,min(1500px,calc((100vh - 90px)*1.86 + 8vw)))}}
 @media(max-width:700px){#grid{gap:28px}}
 </style>
-<section id="photos" class="wrap"><h2 id="ph">写真</h2><div id="filters" role="group" aria-label="国で絞り込む"></div><div id="grid"></div></section>
-<style>
-#band{height:clamp(200px,34vw,560px)}#band img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
-</style>
-<div id="band"><img src="photos/5%20%E3%83%89%E3%82%A4%E3%83%84/4%20%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87%E3%83%B3%E3%83%99%E3%83%AB%E3%82%AF/01%20%E6%9C%A8%E7%B5%84%E3%81%BF%E3%81%AE%E5%AE%B6%E4%B8%A6%E3%81%BF.jpg" alt="木組みの家並み、フロイデンベルク" loading="lazy"></div>
+<section id="photos" class="wrap"><h2 id="ph">写真</h2><nav id="filters" aria-label="国で絞り込む"></nav><div id="grid"></div><div id="more"></div></section>
 <style>
 #about{background:light-dark(#ececec,#242424);padding-block:72px}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}#about p{max-width:36em;margin-bottom:18px}
@@ -100,7 +100,10 @@ const cap=p=>p.cover?coverTitle:p.title+(p.place?'、'+p.place:'');
 const $=i=>document.getElementById(i);
 const pic=(p,fill)=>{if(p.src)return `<img src="${p.src}" alt="${cap(p)}"${fill?'':' loading="lazy"'}>`;const [w,h,b,f]=art[p.art];return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid ${fill?'slice':'meet'}" role="img" aria-label="${p.title}（仮の絵）" style="background:${b}">${f()}</svg>`};
 $('cover').innerHTML=pic(cover,true);$('ct').innerHTML=cap(cover)+en(cap(cover));$('note').textContent=all.length?'':'準備中：絵は仮のものです';
-const names=['すべて',...new Set(photos.map(p=>p.series.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))))];let shown=photos;
+// 国の一覧（扉）。doors に並べた題名の写真がその国の代表になる。なければ最初の1枚
+const doors=['塔から見下ろす旧市街','ミハエル門','傘の通り','シュテファン大聖堂','プレーンライン','紅葉、ムーミンバレーパーク'];
+const countries=[...new Set(photos.map(p=>p.series))].map(n=>{const ps=photos.filter(p=>p.series===n);return {n,ps,slug:(english[n]||n).toLowerCase().replace(/[^a-z]+/g,'-'),door:ps.find(p=>doors.includes(p.title))||ps[0]}});
+let shown=photos;
 // 写真を切らずに、縦横比に合わせて1〜3枚ずつ行に詰める（スマホは1枚ずつ）
 const phone=matchMedia('(max-width:700px)');
 const lay=()=>{const rows=[];let row=[],sum=0;const max=phone.matches?0:1.75;
@@ -108,18 +111,30 @@ const end=()=>{if(row.length)rows.push([row,Math.max(sum,max)]);row=[];sum=0};
 shown.forEach((p,i)=>{if(i&&p.series!==shown[i-1].series)end();row.push(i);sum+=p.r||1.5;if(sum>=max){rows.push([row,sum]);row=[];sum=0}});end();const many=new Set(shown.map(p=>p.series)).size>1;
 $('grid').innerHTML=rows.map(([a,t],n)=>(many&&(!n||shown[a[0]].series!==shown[a[0]-1].series)?`<h3>${shown[a[0]].series}${en(shown[a[0]].series)}</h3>`:'')+`<div class="row">${a.map(i=>{const p=shown[i],q=p.r||1.5;return `<button data-i="${i}" style="flex:${a.length>1||t===max?q/t:1} 1 0"><div class="pic" style="aspect-ratio:${q}">${pic(p)}</div><small>${cap(p)}${enp(p)}</small></button>`}).join('')}</div>`).join('')||'<p>写真は順次追加していきます。</p>';
 $('grid').querySelectorAll('img').forEach(m=>{const p=shown[m.closest('button').dataset.i];if(!p.r)m.onload=()=>{p.r=m.naturalWidth/m.naturalHeight;lay()}})};
-phone.onchange=()=>lay();
-const draw=s=>{shown=photos.filter(p=>s==='すべて'||p.series===esc(s));
-$('filters').innerHTML=names.map(n=>`<button data-n="${esc(n)}" aria-pressed="${n===s}">${esc(n)}${n==='すべて'?' <span class="en" lang="en">All</span>':en(n)}</button>`).join('');
-lay();$('filters').hidden=names.length<3;$('ph').innerHTML=names.length===2?esc(names[1])+en(names[1]):'写真 <span class="en" lang="en">Photos</span>'};
-draw('すべて');
-$('filters').onclick=e=>{const b=e.target.closest('button');if(b){const n=b.dataset.n;draw(n);$('filters').children[names.indexOf(n)].focus()}};
+const wide=matchMedia('(min-width:1000px)');
+const showDoors=()=>{const k=wide.matches?3:2,rows=[];for(let i=0;i<countries.length;i+=k)rows.push(countries.slice(i,i+k));
+$('grid').className='doors';$('grid').innerHTML=rows.map(a=>`<div class="row">${a.map(c=>{const q=c.door.r||1.5;return `<a href="#${c.slug}" style="flex:${q} 1 0"><div class="pic" style="aspect-ratio:${q}">${pic(c.door)}</div><b>${c.n}${en(c.n)}</b><small>${c.ps.length}枚</small></a>`}).join('')}</div>`).join('');
+$('filters').hidden=true;$('ph').innerHTML='写真 <span class="en" lang="en">Photos</span>';
+$('more').innerHTML=`<a href="#all">すべての写真を続けて見る <span class="en" lang="en">All ${photos.length} photos</span></a>`};
+const showPhotos=c=>{shown=c?c.ps:photos;$('grid').className='';lay();
+$('ph').innerHTML=c?c.n+en(c.n):'すべての写真 <span class="en" lang="en">All photos</span>';
+$('filters').hidden=false;$('filters').innerHTML='<a href="#photos">← 国の一覧</a>'+countries.map(d=>`<a href="#${d.slug}"${d===c?' aria-current="page"':''}>${d.n}${en(d.n)}</a>`).join('');
+const x=c&&countries[(countries.indexOf(c)+1)%countries.length];
+$('more').innerHTML='<a href="#photos">← 国の一覧</a>'+(x?`<a href="#${x.slug}">次の国：${x.n}${en(x.n)} →</a>`:'')};
+// 表示は URL の # で切り替える（戻るボタンが使える）
+let now;const route=move=>{const h=decodeURIComponent(location.hash.slice(1)),c=countries.find(c=>c.slug===h),v=c?h:h==='all'?'all':'';
+if(h==='about'){if(now===undefined){now='';showDoors()}if(move)$('about').scrollIntoView();return}
+if(v!==now){now=v;v?showPhotos(c):showDoors()}
+if(move&&h)$('photos').scrollIntoView({behavior:'instant'})};
+phone.onchange=wide.onchange=()=>now?lay():showDoors();
+addEventListener('hashchange',()=>{if(view.open)view.close();route(true)});
 const strip=$('strip'),view=$('view');
 const go=d=>strip.scrollTo({left:(Math.round(strip.scrollLeft/strip.clientWidth)+d)*strip.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+$('grid').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;
 strip.innerHTML=shown.map(p=>{const a=p.src?0:art[p.art];return `<figure><div class="pic">${a?pic(p).replace('style="background:'+a[2]+'"','').replace(/(<svg[^>]*>)/,`$1<foreignObject width="${a[0]}" height="${a[1]}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;background:${a[2]}"></div></foreignObject>`):pic(p)}</div><figcaption>${cap(p)}${enp(p)}</figcaption></figure>`}).join('');
 view.showModal();strip.scrollLeft=b.dataset.i*strip.clientWidth};
 $('x').onclick=()=>view.close();$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 view.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
+route(true);
 }
 </script></body></html>
