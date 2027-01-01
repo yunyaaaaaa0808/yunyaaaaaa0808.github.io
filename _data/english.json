@@ -3,7 +3,6 @@
  "ブラチスラバ": "Bratislava",
  "センテンドレ": "Szentendre",
  "ウィーン": "Vienna",
- "聖イシュトヴァーン大聖堂、ブダペスト": "St. Stephen's Basilica, Budapest",
  "プラハ城とマラー・ストラナ": "Prague Castle and Malá Strana",
  "旧市街広場とティーン教会": "Old Town Square and Týn Church",
  "マーネス橋とプラハ城": "Mánes Bridge and Prague Castle",
@@ -54,5 +53,7 @@
  "ドイツ": "Germany",
  "飯能": "Hanno",
  "東京": "Tokyo",
- "城の中庭と塔": "Castle courtyard and tower"
+ "城の中庭と塔": "Castle courtyard and tower",
+ "聖イシュトヴァーン大聖堂": "St. Stephen's Basilica",
+ "アーチから見た旧市街、チェスキー・クルムロフ": "Old Town through an arch, Český Krumlov"
 }
