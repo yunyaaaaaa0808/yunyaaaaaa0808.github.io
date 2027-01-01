@@ -47,13 +47,14 @@ h1{font-size:clamp(32px,3.6vw,48px);line-height:1;font-weight:700;padding-bottom
 <style>
 #about{background:light-dark(#ececec,#242424);padding-block:72px}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}#about p{max-width:36em;margin-bottom:18px}
-dl{display:grid;grid-template-columns:7em minmax(0,1fr);margin:28px 0 0;border-top:1px solid var(--line)}dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}dt{color:var(--sub)}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);margin:28px 0 0;border-top:1px solid var(--line)}dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}dt,.note{color:var(--sub)}#mail{overflow-wrap:anywhere}
 footer{padding-block:32px;font-size:14px;color:var(--sub)}
 @media(max-width:700px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="about" lang="en"><div class="wrap"><h2>About</h2><div>
 <p>I photograph architecture and landscapes, mostly in Europe, and anywhere else the composition feels right.</p>
-<dl><dt>Camera</dt><dd>Nikon Z50II, D5500</dd><dt>Editing</dt><dd>Adobe Lightroom</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/yunya_aaaaa0808/">@yunya_aaaaa0808</a></dd></dl>
+<dl><dt>Camera</dt><dd>Nikon Z50II, D5500</dd><dt>Editing</dt><dd>Adobe Lightroom</dd><dt>Contact</dt><dd><a id="mail">empty0808full [at] gmail [dot] com</a><br><span class="note">For commissions, prints and licensing.</span></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/yunya_aaaaa0808/">@yunya_aaaaa0808</a></dd></dl>
+<script>{const m=document.getElementById('mail'),t=['empty0808full','gmail.com'].join(String.fromCharCode(64));m.href='mai'+'lto:'+t;m.textContent=t}</script>
 </div></div></section>
 </main>
 <footer class="wrap">© yunya</footer>
