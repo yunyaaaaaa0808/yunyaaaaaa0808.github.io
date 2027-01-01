@@ -26,7 +26,7 @@ h1{font-size:clamp(32px,3.6vw,48px);line-height:1;font-weight:700;padding-bottom
 #cover{margin-top:clamp(12px,1.4vw,24px);height:min(72vh,760px);min-height:380px;background:#111}#cover:has(img){height:auto;min-height:0}#cover img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100svh - 110px);margin:auto}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:14px;font-size:15px}.cap span{color:var(--sub)}
 </style>
-<header><img src="photos/5%20%E3%83%89%E3%82%A4%E3%83%84/4%20%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87%E3%83%B3%E3%83%99%E3%83%AB%E3%82%AF/01%20%E6%9C%A8%E7%B5%84%E3%81%BF%E3%81%AE%E5%AE%B6%E4%B8%A6%E3%81%BF.jpg" alt=""><div class="wrap"><h1>yunya</h1><nav><a href="#photos">Photos</a><a href="#about">About</a></nav></div></header>
+<header><img src="photos/5%20%E3%83%89%E3%82%A4%E3%83%84/4%20%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87%E3%83%B3%E3%83%99%E3%83%AB%E3%82%AF/01%20%E6%9C%A8%E7%B5%84%E3%81%BF%E3%81%AE%E5%AE%B6%E4%B8%A6%E3%81%BF.jpg" alt=""><div class="wrap"><h1>yunya</h1><nav><a href="#selected">Selected</a><a href="#photos">Photos</a><a href="#about">About</a></nav></div></header>
 <main>
 <div id="cover" class="pic"></div>
 <div class="wrap cap"><p id="ct"></p><span id="note"></span></div>
@@ -43,6 +43,12 @@ h1{font-size:clamp(32px,3.6vw,48px);line-height:1;font-weight:700;padding-bottom
 @media(min-width:701px){.wrap{max-width:max(700px,min(1500px,calc((100vh - 90px)*1.86 + 8vw)))}}
 @media(max-width:700px){#grid{gap:28px}}
 </style>
+<style>
+#selected{padding-top:72px}#selected[hidden]{display:none}#picks{display:grid;gap:clamp(48px,7vw,104px);margin-top:28px}
+#picks button{display:block;width:min(100%,calc((100vh - 130px)*var(--r)));width:min(100%,calc((100svh - 130px)*var(--r)));margin-inline:auto;padding:0;text-align:left}#picks .pic{background:var(--line)}
+#picks small{display:block;font-size:15px;padding-top:12px}#picks button:hover small{text-decoration:underline;text-underline-offset:4px}
+</style>
+<section id="selected" class="wrap" hidden><h2>代表作 <span class="en" lang="en">Selected</span></h2><div id="picks"></div></section>
 <section id="photos" class="wrap"><h2 id="ph">写真</h2><nav id="filters" aria-label="国で絞り込む"></nav><div id="grid"></div><div id="more"></div></section>
 <style>
 #about{background:light-dark(#ececec,#242424);padding-block:72px}
@@ -101,8 +107,12 @@ const cap=p=>p.cover?coverTitle:p.title+(p.place?'、'+p.place:'');
 const $=i=>document.getElementById(i);
 const pic=(p,fill)=>{if(p.src)return `<img src="${p.src}" alt="${cap(p)}"${fill?'':' loading="lazy"'}>`;const [w,h,b,f]=art[p.art];return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid ${fill?'slice':'meet'}" role="img" aria-label="${p.title}（仮の絵）" style="background:${b}">${f()}</svg>`};
 $('cover').innerHTML=pic(cover,true);$('ct').innerHTML=cap(cover)+en(cap(cover));$('note').textContent=all.length?'':'準備中：絵は仮のものです';
+// 代表作。題名で選んで、この順番で大きく見せる（増やさずに入れ替える）
+const picks=['門の向こうの夜の紅葉、善福寺','路地から見た城の塔','木組みの家並み','傘の通り','聖イシュトヴァーン大聖堂'].map(t=>photos.find(p=>p.title===t)).filter(Boolean);
+$('selected').hidden=!picks.length;
+$('picks').innerHTML=picks.map((p,i)=>`<button data-i="${i}" style="--r:${p.r||1.5}"><div class="pic" style="aspect-ratio:${p.r||1.5}">${pic(p)}</div><small>${cap(p)}${enp(p)}</small></button>`).join('');
 // 国の一覧（扉）。doors に並べた題名の写真がその国の代表になる。なければ最初の1枚
-const doors=['塔から見下ろす旧市街','ミハエル門','傘の通り','シュテファン大聖堂','プレーンライン','紅葉、ムーミンバレーパーク'];
+const doors=['塔から見下ろす旧市街','ミハエル門','漁夫の砦','シュテファン大聖堂','プレーンライン','紅葉、ムーミンバレーパーク'];
 const countries=[...new Set(photos.map(p=>p.series))].map(n=>{const ps=photos.filter(p=>p.series===n);return {n,ps,slug:(english[n]||n).toLowerCase().replace(/[^a-z]+/g,'-'),door:ps.find(p=>doors.includes(p.title))||ps[0]}});
 let shown=photos;
 // 写真を切らずに、縦横比に合わせて1〜3枚ずつ行に詰める（スマホは1枚ずつ）
@@ -124,16 +134,17 @@ const x=c&&countries[(countries.indexOf(c)+1)%countries.length];
 $('more').innerHTML='<a href="#photos">← 国の一覧</a>'+(x?`<a href="#${x.slug}">次の国：${x.n}${en(x.n)} →</a>`:'')};
 // 表示は URL の # で切り替える（戻るボタンが使える）
 let now;const route=move=>{const h=decodeURIComponent(location.hash.slice(1)),c=countries.find(c=>c.slug===h),v=c?h:h==='all'?'all':'';
-if(h==='about'){if(now===undefined){now='';showDoors()}if(move)$('about').scrollIntoView();return}
+if(h==='about'||h==='selected'){if(now===undefined){now='';showDoors()}if(move)$(h).scrollIntoView();return}
 if(v!==now){now=v;v?showPhotos(c):showDoors()}
 if(move&&h)$('photos').scrollIntoView({behavior:'instant'})};
 phone.onchange=wide.onchange=()=>now?lay():showDoors();
 addEventListener('hashchange',()=>{if(view.open)view.close();route(true)});
 const strip=$('strip'),view=$('view');
 const go=d=>strip.scrollTo({left:(Math.round(strip.scrollLeft/strip.clientWidth)+d)*strip.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$('grid').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;
-strip.innerHTML=shown.map(p=>{const a=p.src?0:art[p.art];return `<figure><div class="pic">${a?pic(p).replace('style="background:'+a[2]+'"','').replace(/(<svg[^>]*>)/,`$1<foreignObject width="${a[0]}" height="${a[1]}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;background:${a[2]}"></div></foreignObject>`):pic(p)}</div><figcaption>${cap(p)}${enp(p)}</figcaption></figure>`}).join('');
+const open=(id,list)=>$(id).onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;
+strip.innerHTML=list().map(p=>{const a=p.src?0:art[p.art];return `<figure><div class="pic">${a?pic(p).replace('style="background:'+a[2]+'"','').replace(/(<svg[^>]*>)/,`$1<foreignObject width="${a[0]}" height="${a[1]}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;background:${a[2]}"></div></foreignObject>`):pic(p)}</div><figcaption>${cap(p)}${enp(p)}</figcaption></figure>`}).join('');
 view.showModal();strip.scrollLeft=b.dataset.i*strip.clientWidth};
+open('grid',()=>shown);open('picks',()=>picks);
 $('x').onclick=()=>view.close();$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 view.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
 route(true);
